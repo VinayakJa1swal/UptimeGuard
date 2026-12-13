@@ -1,18 +1,41 @@
 # UptimeGuard
 
-Website uptime monitoring built with Next.js, MongoDB and Tailwind CSS.
+A website uptime monitoring app with response-time charts and incident tracking.
+
+## Features
+
+- Sign up and log in
+- Add and delete website monitors
+- View status, response times and incident history
+- Dark dashboard for desktop and mobile
+
+## Tech stack
+
+Next.js, React, MongoDB, Chart.js and Tailwind CSS.
 
 ## Run locally
 
-1. `npm install`
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
 2. Create `.env.local`:
 
-       MONGODB_URI=mongodb://localhost:27017
-       JWT_SECRET=replace-with-a-long-random-string
+   ```
+   MONGODB_URI=mongodb://localhost:27017
+   JWT_SECRET=your-long-random-string
+   ```
 
-   Leave the database name and trailing slash off `MONGODB_URI`; the app appends `/uptime`.
-3. `npm run dev`, then open http://localhost:3000
+3. Start the app:
 
-## Credits
+   ```bash
+   npm run dev
+   ```
 
-Based on [uptime-monitoring-service](https://github.com/kshitizrohilla/uptime-monitoring-service) by kshitizrohilla. This version renames the project and restyles the frontend.
+4. Open http://localhost:3000
+
+## Scheduled checks
+
+There is no built-in scheduler. To run due checks, send a `POST` request to `/api/monitors/check` every minute.
